@@ -9,8 +9,8 @@ export default defineFilepressConfig({
 	lede: "Local Git backup command-line tool",
 	url: 'https://ingotvault.dev',
 	author: 'Catalyst Forge LLC',
-	logo: '/logo.png',
-	ogImage: '/logo.png',
+	logo: null,
+	ogImage: '/og.png',
 	homePage: 'about',
 	topics: [
 		{ label: 'Guides', tag: 'guides' },
@@ -18,7 +18,6 @@ export default defineFilepressConfig({
 		{ label: 'Release notes', tag: 'releases' }
 	],
 	nav: [
-		{ label: 'Home', href: '/' },
 		{ label: 'Posts', href: '/writing' },
 		{ label: 'Install', href: '/install' },
 		{ label: 'Safety', href: '/safety' },

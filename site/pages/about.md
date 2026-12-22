@@ -4,8 +4,34 @@ description: "Back up local branches and tags, including commits you have not pu
 order: 1
 ---
 
-<section class="value-hero" aria-label="IngotVault overview"><div class="value-intro"><div class="value-headline"><p class="value-kind">Local Git backup command-line tool</p><h1 class="hero-phrased"><span class="hero-phrase">Keep a second copy</span> <span class="hero-phrase">of your local Git history.</span></h1></div><div class="value-pitch"><p class="value-lede">Back up local branches and tags, including commits you have not pushed upstream, to a drive you control. IngotVault keeps them in bare Git mirrors so you can recover captured history after a branch deletion or unwanted change, while leaving origin unchanged.</p><div class="cta-row"><a class="cta cta-primary" href="/install">Install IngotVault</a><a class="cta cta-secondary" href="#recovery-example">See a named branch recovered</a></div><p class="value-limit">Uncommitted files and stashes are excluded by default. A second copy on the same disk does not protect against that disk failing.</p></div></div>
-<figure class="value-proof worked-example" id="recovery-example" tabindex="-1">
+<section class="stage" data-scene="gone" aria-label="IngotVault overview">
+<img class="door" src="/art/vault.webp" alt="" width="1100" height="1100">
+<div class="copy">
+<h1>Keep a second copy of your local Git history.</h1>
+<p class="lede">Back up local branches and tags, including commits you have not pushed upstream, to a drive you control. You can recover captured history after a branch deletion or unwanted change, and origin stays unchanged.</p>
+<a class="cta" href="/install">Install IngotVault</a>
+<div class="plate">
+<div class="sides">
+<div>
+<h2>Your workspace</h2>
+<ul><li>main</li><li class="lost">feature/parser</li></ul>
+</div>
+<div>
+<h2>Your vault</h2>
+<ul><li>main</li><li class="kept">feature/parser</li></ul>
+</div>
+</div>
+<div class="act">
+<button type="button" data-set="kept" data-when="gone">Recover the branch</button>
+<button type="button" data-set="gone" data-when="kept" hidden>Delete feature/parser</button>
+<p aria-live="polite"><span data-when="gone">Deleted here. The captured copy is still in the vault.</span><span data-when="kept" hidden>Both copies match.</span></p>
+</div>
+</div>
+<p>Uncommitted files and stashes are excluded by default. A second copy on the same disk does not protect against that disk failing.</p>
+</div>
+</section>
+
+<figure class="worked-example" id="recovery-example" tabindex="-1">
 <figcaption>Recover feature/parser after the local branch is deleted</figcaption>
 <p class="example-context">From the disposable restore demonstration. The branch and its committed parser.md were captured successfully before the local branch was deleted.</p>
 <section class="example-step" aria-labelledby="example-step-1">
@@ -22,7 +48,7 @@ order: 1
 </section>
 <p class="value-note">The demonstration’s uncommitted scratch.txt is absent from the restored clone: default capture did not include it. Only successfully captured history is recoverable.</p>
 <p class="example-links"><a href="/install#restore-a-lost-branch">Follow the complete restore demonstration</a></p>
-</figure></section>
+</figure>
 
 Captures run when you invoke the command or install the documented schedule. IngotVault does not hook `git push`.
 
@@ -79,3 +105,5 @@ Forge remotes cover what you pushed upstream. File backups cover bytes on disk, 
 A push into a bare mirror is a git operation: validated on receipt, atomic at the ref level, restorable with `git clone`, checkable with `ingotvault verify`.
 
 Built by [Catalyst Forge LLC](https://www.catalystforge.com).
+
+<script src="/scene.js" defer></script>
