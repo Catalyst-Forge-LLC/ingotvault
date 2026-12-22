@@ -11,6 +11,7 @@ order: 1
 <p class="lede">Back up local branches and tags, including commits you have not pushed upstream, to a drive you control. You can recover captured history after a branch deletion or unwanted change, and origin stays unchanged.</p>
 <a class="cta" href="/install">Install IngotVault</a>
 <div class="plate">
+<div class="switch" role="group" aria-label="feature/parser"><button type="button" data-set="gone" aria-pressed="true">Branch deleted</button><button type="button" data-set="kept" aria-pressed="false">Recovered</button></div>
 <div class="sides">
 <div>
 <h2>Your workspace</h2>
@@ -22,9 +23,7 @@ order: 1
 </div>
 </div>
 <div class="act">
-<button type="button" data-set="kept" data-when="gone">Recover the branch</button>
-<button type="button" data-set="gone" data-when="kept" hidden>Delete feature/parser</button>
-<p aria-live="polite"><span data-when="gone">Deleted here. The captured copy is still in the vault.</span><span data-when="kept" hidden>Both copies match.</span></p>
+<p aria-live="polite"><span data-when="gone">Deleted here. The captured copy is still in the vault.</span><span data-when="kept" hidden>Brought back from the vault. Both copies match.</span></p>
 </div>
 </div>
 <p>Uncommitted files and stashes are excluded by default. A second copy on the same disk does not protect against that disk failing.</p>
@@ -104,6 +103,6 @@ Forge remotes cover what you pushed upstream. File backups cover bytes on disk, 
 
 A push into a bare mirror is a git operation: validated on receipt, atomic at the ref level, restorable with `git clone`, checkable with `ingotvault verify`.
 
-Built by [Catalyst Forge LLC](https://www.catalystforge.com).
+Built by [Catalyst Forge LLC](https://catalystforge.com/tools/).
 
 <script src="/scene.js" defer></script>
